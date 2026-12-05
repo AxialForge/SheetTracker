@@ -1,8 +1,12 @@
 # Setup Tracker
 
-Log checked-off press setup sheets and see what changed day to day, per **Line + Part**. Single user, all local, Windows desktop app (Electron + SQLite).
+<img src="docs/images/icon.png" width="96" align="right" alt="Setup Tracker icon">
 
-![Dashboard](docs/screenshots/crimson-dashboard.png)
+Setup Tracker **logs checked-off press setup sheets and shows what changed day to day**, per Line + Part. Single user, all local, Windows desktop app (Electron + SQLite).
+
+**[Website](https://axialforge.github.io/SheetTracker/)** · **[Download the latest version](https://github.com/AxialForge/SheetTracker/releases/latest)** · [Releases](https://github.com/AxialForge/SheetTracker/releases)
+
+![Dashboard](docs/images/dashboard.png)
 
 ## Install
 

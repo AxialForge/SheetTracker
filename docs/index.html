@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup Tracker: log press setup sheets and see what changed</title>
+<meta name="description" content="Setup Tracker is a local Windows app for logging checked-off press setup sheets and seeing what changed day to day, per line and part. Single user, all local, nothing leaves the PC.">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="assets/site.css?v=0.3.0">
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="./"><img src="images/icon.png" alt="">Setup Tracker</a>
+    <nav aria-label="Site">
+      <a href="#features">Features</a>
+      <a href="#how" class="opt">How it works</a>
+      <a href="#install">Install</a>
+      <a href="releases.html">Releases</a>
+      <a href="https://github.com/AxialForge/SheetTracker">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="in">
+    <div>
+      <img class="appicon" src="images/icon.png" alt="Setup Tracker app icon">
+      <h1>See what changed on the line, day to day.</h1>
+      <p class="lede">Log checked-off press setup sheets and Setup Tracker shows what changed since the last run, per line and part: drift from the sheet setpoint, the settings that move most, and which lines haven't been logged today. Single user, all local.</p>
+      <div class="cta">
+        <a class="btn pri" href="https://github.com/AxialForge/SheetTracker/releases/latest">Download Setup Tracker 0.3.0</a>
+        <a class="btn ghost" href="#install">How to install</a>
+      </div>
+      <p class="meta">Windows desktop app · Electron + SQLite · Nothing leaves the PC · <a href="releases.html" style="color:#fff">All versions</a></p>
+    </div>
+    <img class="shot" src="images/dashboard.png" alt="The Setup Tracker dashboard: KPIs, a trend chart of actual vs setpoint, most-changed settings and line status">
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <span class="tag">Features</span>
+    <h2>What Setup Tracker does</h2>
+    <p class="lede">Built around the paper sheet: enter what was set, and the app does the comparing.</p>
+    <div class="feature">
+  <div class="text">
+    <h3>Fill in the sheet, see the changes</h3>
+    <p>A blank fill-in form for each line's sheet. Grey placeholders and a <strong>Last</strong> column show the previous values; changed cells turn yellow and actual ≠ setpoint turns orange.</p><ul><li><strong>Fill blanks with last values</strong> for a quick re-run.</li><li><code>Ctrl+S</code> to save.</li><li>A new part number asks first and suggests near matches, so a typo can't start a new history.</li></ul>
+  </div>
+  <img class="shot" src="images/entry.png" alt="The Data Entry form with setpoint, actual and last-value columns and one changed cell highlighted" loading="lazy">
+</div>
+<div class="feature flip">
+  <div class="text">
+    <h3>Every entry, kept honestly</h3>
+    <p>A filterable table sorted by line, with editable notes, reasons and photos.</p><p>Entries are append-only: <strong>Revise</strong> adds a new entry, <strong>Correct</strong> replaces a wrong one, and <strong>Void</strong> takes one out of change detection with a reason. Nothing is silently deleted.</p>
+  </div>
+  <img class="shot" src="images/data.png" alt="The Data tab: a table of entries by line with notes and actions" loading="lazy">
+</div>
+<div class="feature">
+  <div class="text">
+    <h3>Forms that match your sheets</h3>
+    <p>Add, renumber, copy and delete forms; choose which fields each carries and whether each is <strong>Tracked</strong> (asked every entry) or <strong>Set once</strong> (asked on the first entry for a line and part).</p><p>Download a form as an Excel template, edit it in Excel, and import it back with a preview of every change.</p>
+  </div>
+  <img class="shot" src="images/forms.png" alt="The Forms tab with a form&#x27;s sections and fields" loading="lazy">
+</div>
+<div class="grid g3">
+<div class="card"><h3>Dashboard</h3><p>KPIs, a trend chart of actual vs setpoint with optional compare lines, most-changed settings, drift alerts and line status today.</p></div>
+<div class="card"><h3>Exports</h3><p>CSV or XLSX for one part or all, by date range with reasons, and a weekly change report as a PDF.</p></div>
+<div class="card"><h3>Field types</h3><p>Number, text, choice, yes/no, rating, ratio, time of day, duration and date, each stored in one form so <code>6:05 PM</code> equals <code>18:05</code>.</p></div>
+<div class="card"><h3>Profiles</h3><p>One fully separate database per job, with its own forms, entries, photos and backups, and a switcher at the top.</p></div>
+<div class="card"><h3>Your own names</h3><p>Rename the two identifiers, for example Station and Product instead of Line and Part No. Screens, exports and reports follow.</p></div>
+<div class="card"><h3>Backups</h3><p>Taken on save (at most every 5 minutes) and before any restore or import, newest 100 kept. Restore checks integrity first.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="in">
+    <span class="tag">How it works</span>
+    <h2>How a change is judged</h2>
+    <p class="lede">The rules are simple and written down, so the dashboard can be trusted.</p>
+    <div class="grid g2">
+<div class="card"><h3>Against the last known value</h3><p>Each setting's actual is compared with the last non-blank value for the same line and part.</p></div>
+<div class="card"><h3>Blanks are ignored</h3><p>An empty cell never counts as a change.</p></div>
+<div class="card"><h3>Same value, same value</h3><p><code>2300</code> equals <code>2300.0</code>, and text ignores case and extra spaces.</p></div>
+<div class="card"><h3>Readings aren't settings</h3><p>Heat numbers, part-to-part time, tonnage and other readings are recorded but never count as changes.</p></div>
+<div class="card"><h3>All local</h3><p>Data lives in <code>%USERPROFILE%\.setup_tracker\</code>: the SQLite database, settings, profiles, backups and photos. Nothing leaves the PC.</p></div>
+<div class="card"><h3>Out of range, not blocked</h3><p>Number, duration and time fields can have a min and max. A value outside it is outlined, never refused.</p></div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="screens">
+  <div class="in">
+    <span class="tag">Screens</span>
+    <h2>A look around</h2>
+    <div class="gallery">
+<figure><a href="images/export.png"><img src="images/export.png" alt="The Export tab" loading="lazy"></a><figcaption>Export: CSV, XLSX and the weekly change report.</figcaption></figure>
+<figure><a href="images/types.png"><img src="images/types.png" alt="Field types" loading="lazy"></a><figcaption>Field types decide entry, validation and charts.</figcaption></figure>
+<figure><a href="images/settings.png"><img src="images/settings.png" alt="The Settings tab" loading="lazy"></a><figcaption>Settings: fields, parts, backups, theme and more.</figcaption></figure>
+</div>
+
+  </div>
+</section>
+
+<section class="band alt" id="install">
+  <div class="in">
+    <span class="tag">Install</span>
+    <h2>Install Setup Tracker</h2>
+    <div class="note" role="note">
+<strong>Not code-signed.</strong>
+<p>Windows SmartScreen shows a warning on the first install: click <strong>More info</strong>, then <strong>Run anyway</strong>. Updates made from inside the app don't repeat it.</p>
+</div>
+<div class="grid g2">
+<div>
+<ol class="steps">
+  <li>Download <code>Setup-Tracker-X.Y.Z-setup.exe</code> from the <a href="https://github.com/AxialForge/SheetTracker/releases/latest">latest release</a>.</li>
+  <li>Run the installer.</li>
+  <li>Open Setup Tracker. Map your lines to forms in Settings, or load the sample data to look around first.</li>
+  <li>Put the backup folder on a different drive in <strong>Settings → Backup &amp; restore</strong>.</li>
+</ol>
+</div>
+<div>
+<h3>Run from source</h3>
+<pre><code>npm install
+npm start      # run the app
+npm test       # unit tests
+npm run dist   # Windows installer in dist/</code></pre>
+<p class="small mute">Set <code>SETUP_TRACKER_DATA_DIR</code> to run against a scratch data folder.</p>
+</div>
+</div>
+
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="in">
+    <span class="tag">Questions</span>
+    <h2>Questions and known limits</h2>
+    <details><summary>Can several people use it at once?</summary><p>No. It's a single-user app with a local database. A network-folder database and multi-user are left out by design for now.</p></details>
+<details><summary>Can it read the paper sheet for me?</summary><p>Not yet. OCR and photo extraction are deferred by design; photos can be attached to entries.</p></details>
+<details><summary>Are the factory settings fixed?</summary><p>No. Setting names, units and sections are a starting set. Change what each form carries in the Forms tab, and rename, hide or add fields there or in Settings → Fields.</p></details>
+<details><summary>Is there a light theme?</summary><p>Not yet. There are three dark themes: crimson (default), amber and steel.</p></details>
+<details><summary>Where do I report a problem?</summary><p>Open an issue on <a href="https://github.com/AxialForge/SheetTracker/issues">GitHub</a>.</p></details>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>Setup Tracker · © 2026 AxialForge</span>
+    <a href="releases.html">Releases</a>
+    <a href="https://github.com/AxialForge/SheetTracker">Source code</a>
+    <a href="https://github.com/AxialForge/SheetTracker/blob/main/docs/SPEC.md">Spec</a>
+    <a href="https://github.com/AxialForge/SheetTracker/issues">Report a problem</a>
+    <span class="r">This site uses no cookies, trackers or outside fonts.</span>
+  </div>
+</footer>
+</body>
+</html>
